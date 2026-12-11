@@ -151,7 +151,7 @@ if icon.exists():
     if not catalog.exists() or catalog.read_bytes() != raw:
         fail("AppIcon asset artwork missing or differs from AppStore/icon.png")
     for art in (icon, catalog):
-        if str(art.relative_to(ROOT)) not in tracked_files():
+        if art.relative_to(ROOT).as_posix() not in tracked_files():
             fail(f"release artwork not tracked in git: {art}")
     contents = json.loads((catalog.parent / "Contents.json").read_text())
     if not any(
