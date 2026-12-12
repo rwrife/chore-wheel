@@ -30,3 +30,4 @@ datasheets/
 # Local build/tool caches used by SwiftPM and Docker helpers
 .cache/
 .cache-home/
+.worktrees/
